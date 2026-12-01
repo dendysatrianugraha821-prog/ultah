@@ -140,7 +140,7 @@ body.locked .hero,body.locked main{display:none}
   <section class="sec"><h2>Ucapan spesial</h2><div class="vid" id="vid"></div></section>
 
   <footer>Dari aku, dengan sepenuh hati.</footer>
-  <audio id="lagu" loop></audio>
+  <audio id="lagu" loop preload="none"></audio>
   <button id="mus" type="button">Jeda musik</button>
 </main>
 <canvas id="c"></canvas>
@@ -157,7 +157,7 @@ var MULAI  = "2026-09-19T00:00:00+07:00";  /* tanggal ketemu = jadian */
 var TARGET = new Date("2026-12-09T00:00:00+07:00"); /* ulang tahun */
 var KODE   = "19092026"; /* tanggal jadian, format hhbbtttt */
 var VIDEO_URL = "", VIDEO_SRC = "";
-var LAGU_SRC = "";
+var LAGU_SRC = "jatuh-suka.mp3"; /* taruh file mp3 di folder yang sama dengan index.html */
 /* ================================ */
 
 document.getElementById("nama").textContent = NAMA;
@@ -185,9 +185,15 @@ btn.addEventListener("click", function(){
   btn.textContent = "Terima kasih ya!";
   document.getElementById("gift").scrollIntoView({behavior:"smooth",block:"center"});
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches) boom();
-  if(LAGU_SRC){lagu.src=LAGU_SRC;lagu.play().catch(function(){});mus.style.display="block";mus.textContent="Jeda musik"}
+  if(LAGU_SRC){
+    if(!lagu.getAttribute("src")) lagu.src = LAGU_SRC;
+    lagu.volume = 0.8;
+    lagu.play().then(function(){mus.textContent="Jeda musik"}).catch(function(){mus.textContent="Putar musik"});
+    mus.style.display = "block";
+  }
 });
 mus.addEventListener("click",function(){if(lagu.paused){lagu.play();mus.textContent="Jeda musik"}else{lagu.pause();mus.textContent="Putar musik"}});
+lagu.addEventListener("error",function(){mus.style.display="none"});
 function foto(e,src){if(src)e.style.backgroundImage="url('"+src+"')";else e.textContent="Foto"}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 TIMELINE.forEach(function(t){
