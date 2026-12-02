@@ -185,22 +185,37 @@ btn.addEventListener("click", function(){
   btn.textContent = "Terima kasih ya!";
   document.getElementById("gift").scrollIntoView({behavior:"smooth",block:"center"});
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches) boom();
-  mulai();
+  suara();
 });
 /* Musik: coba putar langsung saat halaman dibuka. Browser biasanya memblokir
    suara otomatis, jadi kalau gagal, lagu mulai di sentuhan/ketukan pertama. */
 var EVT = ["pointerup","touchend","click","keydown"];
-function lepas(){EVT.forEach(function(e){removeEventListener(e,mulai,true)})}
-function mulai(){
-  if(!LAGU_SRC||!lagu.paused)return;
+function lepas(){EVT.forEach(function(e){removeEventListener(e,suara,true)})}
+function suara(e){
+  if(!LAGU_SRC||(e&&e.target===mus))return;
   if(!lagu.getAttribute("src")) lagu.src = LAGU_SRC;
-  lagu.volume = 0.8;
+  lagu.muted = false; lagu.volume = 0.8;
   var p = lagu.play();
   if(p&&p.then) p.then(function(){mus.style.display="block";mus.textContent="Jeda musik";lepas()}).catch(function(){});
 }
-EVT.forEach(function(e){addEventListener(e,mulai,true)});
+function mulai(){
+  if(!LAGU_SRC)return;
+  lagu.src = LAGU_SRC; lagu.muted = false; lagu.volume = 0.8;
+  var p = lagu.play();
+  if(p&&p.then) p.then(function(){mus.style.display="block";mus.textContent="Jeda musik";lepas()}).catch(function(){
+    /* diblokir: putar tanpa suara dulu, suara menyala di sentuhan pertama */
+    lagu.muted = true;
+    var q = lagu.play();
+    if(q&&q.then) q.then(function(){mus.style.display="block";mus.textContent="Nyalakan suara"}).catch(function(){});
+  });
+}
+EVT.forEach(function(e){addEventListener(e,suara,true)});
 mulai();
-mus.addEventListener("click",function(ev){ev.stopPropagation();if(lagu.paused){lagu.play();mus.textContent="Jeda musik"}else{lagu.pause();mus.textContent="Putar musik"}});
+mus.addEventListener("click",function(){
+  if(lagu.muted){lagu.muted=false;lagu.play();lepas();mus.textContent="Jeda musik"}
+  else if(lagu.paused){lagu.play();mus.textContent="Jeda musik"}
+  else{lagu.pause();mus.textContent="Putar musik"}
+});
 lagu.addEventListener("error",function(){mus.style.display="none"});
 function foto(e,src){if(src)e.style.backgroundImage="url('"+src+"')";else e.textContent="Foto"}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
