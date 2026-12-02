@@ -79,6 +79,14 @@ body.locked .hero,body.locked main{display:none}
 #kode{font:inherit;font-size:1.3rem;text-align:center;letter-spacing:.12em;padding:14px 18px;border-radius:999px;border:2px solid var(--sky3);background:var(--white);color:var(--ink);width:min(100%,260px);margin:0 8px 12px 0}
 #kode:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #salah{min-height:1.6em;font-weight:600;color:var(--deep)}
+#tirai{margin-top:22px}
+#tirai-wrap{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;overflow:hidden}
+#tirai-wrap.on{display:block;pointer-events:auto}
+.tr{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#1f6fb2 0 22px,#175a94 22px 44px);box-shadow:0 0 50px #0008;transition:transform .85s cubic-bezier(.7,0,.3,1)}
+.tr.kiri{left:0;transform:translateX(-101%)}
+.tr.kanan{right:0;transform:translateX(101%)}
+#tirai-wrap.tutup .tr{transform:translateX(0)}
+@media (prefers-reduced-motion:reduce){.tr{transition:none}}
 #langit{position:fixed;inset:0;z-index:0;pointer-events:none}
 #langit>div{position:absolute;inset:0;opacity:0}
 #dusk{background:linear-gradient(180deg,#34477f 0%,#8d72b4 45%,#f2a68c 85%,#ffd9a6 100%)}
@@ -97,12 +105,15 @@ body.locked .hero,body.locked main{display:none}
   <div class="cloud" style="width:220px;height:52px;top:68%;animation-duration:85s;animation-delay:-50s"></div>
 </div>
 
+<div id="tirai-wrap" aria-hidden="true"><div class="tr kiri"></div><div class="tr kanan"></div></div>
+
 <section id="gate"><div class="gbox">
   <div id="g1">
     <small>Sebentar lagi, 9 Desember 2026</small>
     <h1>Ada kejutan buat pacar aku tersayang</h1>
     <div class="cnt"><div><b id="gH">0</b>hari</div><div><b id="gJ">0</b>jam</div><div><b id="gM">0</b>menit</div><div><b id="gD">0</b>detik</div></div>
-    <p>Halaman ini terbuka tepat saat harinya tiba.</p>
+    <p id="gp">Halaman ini terbuka tepat saat harinya tiba.</p>
+    <button id="tirai" type="button" hidden>Buka kejutan</button>
   </div>
   <div id="g2" hidden>
     <small>Satu langkah lagi</small>
@@ -137,7 +148,7 @@ body.locked .hero,body.locked main{display:none}
 
   <section class="sec"><h2>Perjalanan kita</h2><div class="tl" id="tl"></div></section>
   <section class="sec"><h2>Sudah berapa lama kita bersama</h2><div class="cnt"><div><b id="cH">0</b>hari</div><div><b id="cJ">0</b>jam</div><div><b id="cM">0</b>menit</div><div><b id="cD">0</b>detik</div></div></section>
-  <section class="sec"><h2>Video buat kamu</h2><div class="vid" id="vid"></div></section>
+  <section class="sec"><h2>Ucapan spesial</h2><div class="vid" id="vid"></div></section>
 
   <footer>Dari aku, dengan sepenuh hati.</footer>
 </main>
@@ -154,7 +165,7 @@ var TIMELINE = [
   {tgl:"9 Desember 2026",judul:"Ulang tahunmu yang ke-24",cerita:"Dan aku bersyukur bisa ada di sini bareng kamu.",src:""}
 ];
 var MULAI  = "2026-09-19T00:00:00+07:00";  /* tanggal ketemu = jadian */
-var TARGET = new Date("2026-12-02T00:00:00+07:00"); /* ulang tahun */
+var TARGET = new Date("2026-12-02T00:00:00+07:00"); /* tanggal halaman terbuka (sementara 2 Des, kembalikan ke 2026-12-09 untuk hari H) */
 var KODE   = "19092026"; /* tanggal jadian, format hhbbtttt */
 var VIDEO_URL = "", VIDEO_SRC = "";
 var LAGU_SRC = "jatuh-suka.mp3"; /* taruh file mp3 di folder yang sama dengan index.html */
@@ -239,9 +250,25 @@ hitung();setInterval(hitung,1000);
 })();
 
 var gate=document.getElementById("gate"), g1=document.getElementById("g1"), g2=document.getElementById("g2"), tm;
+function siap(){
+  clearInterval(tm);
+  ["gH","gJ","gM","gD"].forEach(function(i){document.getElementById(i).textContent="0"});
+  document.getElementById("gp").textContent="Waktunya sudah tiba. Ketuk tombol di bawah ya.";
+  document.getElementById("tirai").hidden=false;
+}
+document.getElementById("tirai").addEventListener("click",function(){
+  suara();
+  var w=document.getElementById("tirai-wrap");
+  function ganti(){g1.hidden=true;g2.hidden=false}
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){ganti();return}
+  w.classList.add("on");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add("tutup")})});
+  setTimeout(function(){ganti();w.classList.remove("tutup")},1050);
+  setTimeout(function(){w.classList.remove("on")},2000);
+});
 function gh(){
   var s=Math.floor((TARGET-Date.now())/1000);
-  if(s<=0||location.hash==="#uji"){clearInterval(tm);g1.hidden=true;g2.hidden=false;return}
+  if(s<=0||location.hash==="#uji"){siap();return}
   document.getElementById("gH").textContent=Math.floor(s/86400);
   document.getElementById("gJ").textContent=Math.floor(s%86400/3600);
   document.getElementById("gM").textContent=Math.floor(s%3600/60);
@@ -249,7 +276,7 @@ function gh(){
 }
 gh();tm=setInterval(gh,1000);
 /* pintu belakang untuk tes: ketuk judul 5x atau buka dengan #uji */
-var tap=0;g1.querySelector("h1").addEventListener("click",function(){if(++tap>=5){clearInterval(tm);g1.hidden=true;g2.hidden=false}});
+var tap=0;g1.querySelector("h1").addEventListener("click",function(){if(++tap>=5)siap()});
 function cek(){
   var v=document.getElementById("kode").value.replace(/\D/g,"");
   if(v===KODE.replace(/\D/g,"")){document.body.classList.remove("locked");gate.style.display="none";scrollTo(0,0)}
