@@ -198,9 +198,10 @@ body.locked .hero,body.locked main{display:none}
 /* ===== Ubah teks di sini ===== */
 var NAMA = "M. Sohibul Wafa";
 /* galeri:12 berarti memakai Foto1.jpg sampai Foto12.jpg di folder yang sama dengan index.html */
+/* prefix:"Makan" berarti nama filenya Makan1.jpg, Makan2.jpg, dst (kalau prefix tidak diisi, dipakai "Foto") */
 var TIMELINE = [
   {judul:"Senyumanmu",cerita:"Aku ingin menjadi salah satu alasan mengapa senyummu hari ini terlihat lebih lebar dari biasanya.\n\nAku ingin menjadi seseorang yang diam-diam kamu cari ketika ingin berbagi kebahagiaan, seseorang yang kehadirannya mampu membuat sudut bibirmu terangkat tanpa perlu alasan yang rumit.\n\nAku ingin selalu menjadi orang pertama yang menyadari perubahan kecil pada senyummu, sebab bagiku, ada begitu banyak kebahagiaan yang bisa kutemukan hanya dengan melihatmu tersenyum.\n\nDan jika suatu hari seseorang bertanya kepadaku tentang hal paling indah yang pernah kulihat, mungkin jawabanku akan selalu sama: senyummu, terutama ketika aku tahu bahwa akulah salah satu alasan di baliknya. ❤",galeri:12},
-  {judul:"Cintamu",cerita:"Tulis cerita singkat di sini.",src:""},
+  {judul:"Cintamu",cerita:"Tulis cerita singkat di sini.",galeri:5,prefix:"Makan"},
   {judul:"Momen yang tak terlupakan",cerita:"Dan aku bersyukur bisa ada di sini bareng kamu.",src:""}
 ];
 var MULAI  = "2026-09-19T00:00:00+07:00";  /* tanggal ketemu = jadian */
@@ -267,12 +268,13 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.tex
 var lb=document.getElementById("lb"), lbImg=lb.querySelector("img");
 lb.addEventListener("click",function(){lb.classList.remove("on");lb.setAttribute("aria-hidden","true")});
 addEventListener("keydown",function(e){if(e.key==="Escape")lb.click()});
-function galeri(n){
+function galeri(n,prefix){
+  prefix=prefix||"Foto";
   var g=el("div","gal"), tr=el("div","gal-track"), bar=el("div","gal-bar");
   tr.tabIndex=0;tr.setAttribute("role","group");tr.setAttribute("aria-label","Galeri foto, geser untuk melihat");
   for(var i=1;i<=n;i++){
     var im=document.createElement("img");
-    im.src="Foto"+i+".jpg";im.alt="Foto "+i+" dari "+n;im.loading="lazy";im.draggable=false;
+    im.src=prefix+i+".jpg";im.alt="Foto "+i+" dari "+n;im.loading="lazy";im.draggable=false;
     im.addEventListener("click",function(){lbImg.src=this.src;lbImg.alt=this.alt;lb.classList.add("on");lb.setAttribute("aria-hidden","false")});
     tr.appendChild(im);
   }
@@ -290,7 +292,7 @@ function galeri(n){
 }
 TIMELINE.forEach(function(t){
   var a=el("article");a.appendChild(el("h3","",t.judul));a.appendChild(el("p","",t.cerita));
-  if(t.galeri){a.appendChild(galeri(t.galeri))}
+  if(t.galeri){a.appendChild(galeri(t.galeri,t.prefix))}
   else{var i=el("div","img");foto(i,t.src);a.appendChild(i)}
   document.getElementById("tl").appendChild(a);
 });
