@@ -77,6 +77,10 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
 .cnt b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;color:var(--deep)}
 .vid{aspect-ratio:16/9;border-radius:18px;background:var(--sky2);display:grid;place-items:center;overflow:hidden;text-align:center;padding:12px}
 .vid video{width:100%;height:100%}
+.vid.vl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(160deg,var(--sky2),var(--sky3));background-size:cover;background-position:center;color:var(--ink)}
+.vid.vc{color:#fff}
+.vh{font-size:3.4rem;line-height:1;filter:drop-shadow(0 4px 12px #0003)}
+.vt{margin:0;font-weight:600;font-size:1.1rem}
 .lnk{display:inline-block;background:var(--deep);color:var(--sky);padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none}
 body.locked .hero,body.locked main{display:none}
 #gate{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
@@ -208,6 +212,7 @@ var MULAI  = "2026-09-19T00:00:00+07:00";  /* tanggal ketemu = jadian */
 var TARGET = new Date("2026-12-09T00:00:00+07:00"); /* tanggal halaman terbuka (sementara 2 Des, kembalikan ke 2026-12-09 untuk hari H) */
 var KODE   = "19092026"; /* tanggal jadian, format hhbbtttt */
 var VIDEO_URL = "https://drive.google.com/file/d/19S_ejIH8W53GZONCsGoPFzFgZIUNJlNO/view?usp=drivesdk", VIDEO_SRC = "";
+var VIDEO_COVER = ""; /* opsional: nama file foto sampul, misal "Cover.jpg" (taruh di folder yang sama) */
 var LAGU_SRC = "jatuh-suka.mp3"; /* taruh file mp3 di folder yang sama dengan index.html */
 /* ================================ */
 
@@ -310,7 +315,7 @@ hitung();setInterval(hitung,1000);
     m.addEventListener("play",function(){videoMain=true;jedaLagu()});
     m.addEventListener("pause",function(){videoMain=false;lanjutLagu()});
     m.addEventListener("ended",function(){videoMain=false;lanjutLagu()})}
-  else if(VIDEO_URL){var a=el("a","lnk","Tonton ucapannya");a.href=VIDEO_URL;a.target="_blank";a.rel="noopener";a.addEventListener("click",jedaLagu);v.appendChild(a)}
+  else if(VIDEO_URL){v.classList.add("vl");if(VIDEO_COVER){v.classList.add("vc");v.style.backgroundImage="linear-gradient(#0005,#0008),url('"+VIDEO_COVER+"')"}var a=el("a","lnk","Tonton ucapannya");a.href=VIDEO_URL;a.target="_blank";a.rel="noopener";a.addEventListener("click",jedaLagu);v.appendChild(el("div","vh","❤️"));v.appendChild(el("p","vt","Ada video spesial buat kamu"));v.appendChild(a)}
   else v.textContent="Video ucapan segera hadir.";
 })();
 
