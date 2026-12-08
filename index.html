@@ -60,6 +60,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
 .tl article{position:relative;margin-bottom:26px}
 .tl article::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--deep);border:3px solid var(--sky)}
 .tl h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;color:var(--deep)}
+.tl p{white-space:pre-line;margin:0 0 8px}
 .tl .img{max-width:280px;aspect-ratio:16/10;margin-top:10px}
 .gal{max-width:360px;margin-top:12px}
 .gal-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:14px}
@@ -198,10 +199,7 @@ body.locked .hero,body.locked main{display:none}
 var NAMA = "M. Sohibul Wafa";
 /* galeri:12 berarti memakai Foto1.jpg sampai Foto12.jpg di folder yang sama dengan index.html */
 var TIMELINE = [
-  {judul:"Senyumanmu",cerita:"Aku ingin menjadi salah satu alasan mengapa senyummu hari ini terlihat lebih lebar dari biasanya.
-Aku ingin menjadi seseorang yang diam-diam kamu cari ketika ingin berbagi kebahagiaan, seseorang yang kehadirannya mampu membuat sudut bibirmu terangkat tanpa perlu alasan yang rumit.
-Aku ingin selalu menjadi orang pertama yang menyadari perubahan kecil pada senyummu, sebab bagiku, ada begitu banyak kebahagiaan yang bisa kutemukan hanya dengan melihatmu tersenyum.
-Dan jika suatu hari seseorang bertanya kepadaku tentang hal paling indah yang pernah kulihat, mungkin jawabanku akan selalu sama yaitu senyummu, terutama ketika aku tahu bahwa akulah salah satu alasan di baliknya. ❤",galeri:12},
+  {judul:"Senyumanmu",cerita:"Aku ingin menjadi salah satu alasan mengapa senyummu hari ini terlihat lebih lebar dari biasanya.\n\nAku ingin menjadi seseorang yang diam-diam kamu cari ketika ingin berbagi kebahagiaan, seseorang yang kehadirannya mampu membuat sudut bibirmu terangkat tanpa perlu alasan yang rumit.\n\nAku ingin selalu menjadi orang pertama yang menyadari perubahan kecil pada senyummu, sebab bagiku, ada begitu banyak kebahagiaan yang bisa kutemukan hanya dengan melihatmu tersenyum.\n\nDan jika suatu hari seseorang bertanya kepadaku tentang hal paling indah yang pernah kulihat, mungkin jawabanku akan selalu sama: senyummu, terutama ketika aku tahu bahwa akulah salah satu alasan di baliknya. ❤",galeri:12},
   {judul:"Cintamu",cerita:"Tulis cerita singkat di sini.",src:""},
   {judul:"Momen yang tak terlupakan",cerita:"Dan aku bersyukur bisa ada di sini bareng kamu.",src:""}
 ];
